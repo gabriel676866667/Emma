@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#171329">
+
+  <title>Memorama de mis fotos</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <main class="contenedor">
+
+    <header class="encabezado">
+
+      <div>
+
+        <h1>🧠 Mi Memorama</h1>
+
+        <p>¡Encuentra todas las parejas!</p>
+
+      </div>
+
+      <button id="temaBtn" class="btn btn-secundario" type="button"
+
+        aria-label="Cambiar modo de color">☀️</button>
+
+    </header>
+
+    <section class="panel">
+
+      <h2>📸 Tus fotografías</h2>
+
+      <p>Elige imágenes de la galería de tu celular.</p>
+
+      <label class="selector-label" for="selectorFotos">Elegir fotos</label>
+
+      <input id="selectorFotos" type="file" accept="image/*" multiple>
+
+      <p id="estadoFotos" class="texto-ayuda" aria-live="polite">
+
+        Todavía no has seleccionado fotografías.
+
+      </p>
+
+      <div id="vistaPrevia" class="vista-previa"></div>
+
+    </section>
+
+    <section class="panel configuracion">
+
+      <h2>⚙️ Configura tu partida</h2>
+
+      <div class="campo">
+
+        <label for="cantidadParejas">Cantidad de parejas</label>
+
+        <select id="cantidadParejas">
+
+          <option value="2">2 parejas</option>
+
+          <option value="3">3 parejas</option>
+
+          <option value="4" selected>4 parejas</option>
+
+          <option value="5">5 parejas</option>
+
+          <option value="6">6 parejas</option>
+
+          <option value="7">7 parejas</option>
+
+          <option value="8">8 parejas</option>
+
+        </select>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="dificultad">Dificultad</label>
+
+        <select id="dificultad">
+
+          <option value="facil">Fácil · 3 minutos</option>
+
+          <option value="medio" selected>Medio · 2 minutos</option>
+
+          <option value="dificil">Difícil · 90 segundos</option>
+
+        </select>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="modoJuego">Modo de juego</label>
+
+        <select id="modoJuego">
+
+          <option value="solo">Un jugador</option>
+
+          <option value="duo">Dos jugadores</option>
+
+        </select>
+
+      </div>
+
+      <div id="nombresJugadores" class="nombres oculto">
+
+        <div class="campo">
+
+          <label for="nombre1">Jugador 1</label>
+
+          <input id="nombre1" type="text" maxlength="16" value="Jugador 1">
+
+        </div>
+
+        <div class="campo">
+
+          <label for="nombre2">Jugador 2</label>
+
+          <input id="nombre2" type="text" maxlength="16" value="Jugador 2">
+
+        </div>
+
+      </div>
+
+      <div class="botones-config">
+
+        <button id="iniciarBtn" class="btn btn-principal" type="button">
+
+          ▶️ Iniciar partida
+
+        </button>
+
+        <button id="reiniciarBtn" class="btn btn-secundario" type="button">
+
+          🔄 Reiniciar
+
+        </button>
+
+        <button id="sonidoBtn" class="btn btn-secundario" type="button"
+
+          aria-pressed="false">🔊 Sonido activado</button>
+
+      </div>
+
+    </section>
+
+    <section class="estadisticas" aria-live="polite">
+
+      <div class="dato"><span>⏱️ Tiempo</span><strong id="tiempo">02:00</strong></div>
+
+      <div class="dato"><span>🔄 Movimientos</span><strong id="movimientos">0</strong></div>
+
+      <div class="dato"><span>⭐ Parejas</span><strong id="parejasEncontradas">0/4</strong></div>
+
+      <div class="dato"><span>🏆 Turno</span><strong id="turnoActual">Jugador 1</strong></div>
+
+    </section>
+
+    <section class="marcador panel">
+
+      <h2>🏅 Marcador</h2>
+
+      <div class="marcador-fila">
+
+        <span id="nombreMarcador1">Jugador 1</span>
+
+        <strong id="puntos1">0</strong>
+
+      </div>
+
+      <div id="filaJugador2" class="marcador-fila oculto">
+
+        <span id="nombreMarcador2">Jugador 2</span>
+
+        <strong id="puntos2">0</strong>
+
+      </div>
+
+    </section>
+
+    <section class="juego">
+
+      <div class="juego-titulo">
+
+        <h2>🎴 Tablero</h2>
+
+        <span id="mensaje" aria-live="polite">Selecciona tus fotos para comenzar.</span>
+
+      </div>
+
+      <div id="tablero" class="tablero" aria-label="Tablero del memorama"></div>
+
+    </section>
+
+    <section class="panel record">
+
+      <h2>🥇 Récord</h2>
+
+      <p>Mejor tiempo: <strong id="mejorTiempo">--:--</strong></p>
+un
+      <p>Mayor puntuación: <strong id="mejorPuntuacion">0</strong></p>
+
+    </section>
+
+    <section class="panel instrucciones">
+
+      <h2>❓ ¿Cómo se juega?</h2>
+
+      <ol>
+
+        <li>Selecciona al menos dos fotografías de tu galería.</li>
+
+        <li>Elige cuántas parejas quieres encontrar.</li>
+
+        <li>Voltea dos cartas para buscar imágenes iguales.</li>
+
+        <li>Si coinciden, ganas un punto y las cartas quedan descubiertas.</li>
+
+        <li>Si juegan dos personas, se alternan los turnos cuando no encuentran pareja.</li>
+
+        <li>¡Encuentra todas las parejas antes de que termine el tiempo!</li>
+
+      </ol>
+
+      <button id="compartirBtn" class="btn btn-secundario" type="button">
+
+        📲 Compartir resultado
+
+      </button>
+
+    </section>
+
+    <div id="pantallaFinal" class="modal oculto" role="dialog"
+
+      aria-modal="true" aria-labelledby="tituloFinal">
+
+      <div class="modal-contenido">
+
+        <h2 id="tituloFinal">🎉 ¡Partida terminada!</h2>
+
+        <p id="resultadoFinal"></p>
+
+        <button id="jugarOtraBtn" class="btn btn-principal" type="button">
+
+          🔄 Jugar otra vez
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
